@@ -1,0 +1,275 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[galician]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{label=\arabic*.}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Canta liberdade admite o Z13?}
+\fancyhead[R]{\small Leis Fernández, 2026}
+\fancyfoot[C]{\small Páxina \thepage\ de \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%símbolos do cifrado sempre en mecanográfica
+\newcommand{\sym}[1]{\texttt{#1}}
+\newcommand{\Zt}{\sym{AENz0K0M0[NAM}}
+
+\title{\textbf{Canta liberdade admite o Z13?\\[2pt] \large Transposicións tipo escítala medidas contra o censo}}
+\author{Iago Leis Fernández\\[2pt] \small con axuda de Claude (Anthropic)}
+\date{17 de decembro de 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+O Z13 é o cifrado de 13 símbolos que o Asasino do Zodíaco mandou en 1970 despois de «My name is». Propoñemos medir cada hipótese sobre como se cifrou polo \emph{número esperado de persoas reais} (entre 38 millóns de homes nados en EE.~UU. entre 1920 e 1950) cuxo nome encaixaría con ela, e comparalo cun nulo de reordenacións ao chou. A nosa contribución é aplicar esta medida, por primeira vez no que puidemos ler, a transposicións tipo escítala: 40 lecturas clásicas, os 156 saltos modulares con todos os puntos de partida e as vallas en zigzag. Sen transposición encaixan $\approx 0$ persoas; coa mellor escítala, unhas 10; cos 156 saltos, ata 95 (case todas \textsc{Charlie Rivera}); cun anagrama libre, unhas 459\,000. Ningunha familia supera o nulo ($p = 0{,}07$--$0{,}64$ para o máximo), e o único valor próximo a significativo ($0{,}07$) sobe a $0{,}34$ cando se deixa de supoñer que nome e apelido son independentes. Tampouco dan sinal os formatos con título ou segundo nome, nin quitar a mira $\oplus$ como sinatura. Isto ten tres consecuencias: a conclusión habitual de que «ningún nome real encaixa» depende enteira de supoñer que non hai transposición; o Z13 non mostra ningún sinal de levar unha; e calquera proposta de nome que reordene os símbolos ten que declarar canta liberdade se tomou, porque esa liberdade fabrica candidatos. Aplicado ao Z32, o mesmo enfoque non atopa ningunha transposición con sinal, pero mostra que o seu número de símbolos distintos é o típico dun texto inglés cifrado ao seu xeito, e non o dun recheo ao chou.
+\end{abstract}
+
+\section{Introdución}
+
+O Asasino do Zodíaco matou polo menos a cinco persoas en California entre 1968 e 1969 e mandou cartas á prensa e á policía ata 1974. Nelas había catro cifrados. O Z408 resolvérono Donald e Bettye Harden en 1969 e o Z340 resolvérono Oranchak, Blake e Van Eycke en 2020~\cite{oranchak2024}. O Z13 e o Z32 seguen sen resolver.
+
+O Z13 vén nunha carta do 20 de abril de 1970: «This is the Zodiac speaking. By the way have you cracked the last cipher I sent you? My name is ---», e despois o cifrado (figura~\ref{fig:z13}).
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.75\textwidth]{z13.jpg}
+  \caption{O Z13. Imaxe redebuxada (Wikimedia Commons, autor Dragallas, CC BY-SA). Na notación de Oranchak, que usamos en todo o traballo, lese \Zt.}
+  \label{fig:z13}
+\end{figure}
+
+Con 13 símbolos estamos moi por baixo da \emph{distancia de unicidade} (unhas 28 letras para unha substitución simple en inglés), así que hai moitas solucións igual de boas. Por iso hai centos de «solucións» publicadas, case todas co nome dun sospeitoso, e moitas collen unha liberdade extra sen dicilo: reordenar os símbolos.
+
+Ese é o punto que estudamos. O Zodíaco xa usara unha transposición no Z340, cinco meses antes. Se o Z13 tamén a leva, cambia que nomes encaixan. Ata agora as transposicións do Z13 só se probaran para defender un nome concreto, e o traballo reproducible máis completo deixa explicitamente sen probar «transpositions other than reversal for Z13»~\cite{winch}.
+
+\textbf{Contribucións.}
+\begin{enumerate}
+  \item Unha medida común para hipóteses de cifrado: o número esperado $E$ de persoas reais compatibles, cun nulo de reordenacións ao chou que lle dá un valor $p$ (sección~\ref{sec:metodo}).
+  \item A primeira avaliación sistemática, no que puidemos ler, das transposicións tipo escítala do Z13: 40 lecturas clásicas, 156 saltos modulares e 12 vallas en zigzag (sección~\ref{sec:escitala}).
+  \item A curva \emph{liberdade $\to$ persoas compatibles}, que dá o prezo de cada grao de liberdade e serve para auditar propostas alleas (sección~\ref{sec:curva}).
+\end{enumerate}
+Na sección~\ref{sec:antecedentes} replicamos, en breve, resultados xa coñecidos que fan falta como punto de partida.
+
+\section{Antecedentes e resultados replicados}\label{sec:antecedentes}
+
+\textbf{Datos.} Usamos as transcricións de AZdecrypt~\cite{azdecrypt}, comprobadas contra outros catro repositorios e contra as solucións publicadas (desfacendo a transposición do Z340~\cite{kopal} sae o texto publicado). O Z13 ten 13 símbolos e 8 distintos: \sym{A} nas posicións 1 e 12, \sym{N} na 3 e na 11, \sym{M} na 8 e na 13 e o círculo \sym{0} na 5, na 7 e na 9. Para os nomes usamos os nomes de home nados en EE.~UU. entre 1920 e 1950 (SSA, 9\,683 nomes, 38\,259\,246 persoas~\cite{babynames}) e os 162\,252 apelidos do censo de 2010~\cite{censo}, coas súas frecuencias.
+
+\textbf{O que xa se sabía e replicamos.} Estes resultados xa estaban, polo menos en parte, en Oranchak e en winch~\cite{winch}. Os nosos números coinciden cos seus:
+\begin{itemize}
+  \item \emph{Non é unha homofónica coma as súas.} Ningunha das 724 xanelas de 13 símbolos do Z408 e do Z340 cifrados ten tan poucos símbolos distintos coma o Z13 (8). Nun texto con substitución simple pasa nun 29--35\,\% delas.
+  \item \emph{As claves non se reutilizan.} Dos 47 símbolos comúns ao Z408 e ao Z340, só 5 significan a mesma letra (11\,\%).
+  \item \emph{Coa lectura estándar case ninguén encaixa.} Supoñendo substitución simple (mesmo símbolo, mesma letra; símbolos distintos, letras distintas), o nome ten que seguir o patrón $1\,2\,3\,4\,5\,6\,5\,7\,5\,8\,3\,1\,7$. Entre os 38 millóns, o número esperado de persoas que o cumpren é $E \approx 0{,}0003$ en nome + apelido e $0{,}014$ en nome + inicial + apelido. Ningún sospeitoso coñecido encaixa.
+  \item \emph{Depende moito da transcrición.} Se os tres círculos fosen símbolos distintos, $E$ subiría a 12--15 (e a 550--600 cunha homofónica lixeira). Na imaxe que temos vense iguais.
+\end{itemize}
+
+O terceiro punto adoita lerse como «o Z13 non é un nome real». A pregunta deste traballo é se esa conclusión resiste unha transposición.
+
+\section{Método}\label{sec:metodo}
+
+\textbf{A medida.} Para unha lectura $s$ (unha orde dos 13 símbolos), o número esperado de persoas compatibles é
+\[
+  E(s) \;=\; P \cdot \sum_{n,\,a} p(n)\,p(a)\,\mathbf{1}\bigl[\,n\,a \text{ cumpre o patrón de } s\,\bigr],
+\]
+con $P = 38\,259\,246$ e $p(n)$, $p(a)$ as frecuencias do nome e do apelido (supostos independentes). Calculámolo para nome + apelido e nome + inicial + apelido con substitución simple, e para nome + apelido cunha \emph{homofónica lixeira} (símbolo igual implica letra igual, pero non ao revés). Un $E$ grande non é unha solución: só di cantas persoas encaixan igual de ben.
+
+\textbf{O nulo.} Unha transposición non cambia os símbolos, só a orde. Así que o nulo natural é reordenar ao chou as 13 posicións: 2\,000 permutacións aleatorias (semente 1970), co mesmo cálculo de $E$. Para unha familia de $m$ lecturas comparamos o seu \emph{máximo} co máximo de $m$ permutacións ao chou (remostraxe con 3\,000 bloques). Así corriximos as comparacións múltiples dentro de cada familia. O valor $p$ resultante é a probabilidade de atopar algo igual de bo sen estrutura ningunha.
+
+\textbf{As familias.} Escollémolas antes de ver os resultados, e de menos a máis liberdade:
+\begin{enumerate}
+  \item \emph{Lectura estándar} (1 lectura).
+  \item \emph{Vallas en zigzag} (\emph{rail fence}) de 3, 4 e 5 raís, a súa inversa e cada unha ao revés (12 lecturas). Eran habituais nos libros de pasatempos da época. A de 2 raís xa é un salto de 2.
+  \item \emph{Escítalas clásicas} (40 lecturas): salto de $k$ en $k$ módulo 13 desde o primeiro símbolo ($k = 2,\dots,12$), escribir en filas de $c$ e ler por columnas ($c = 2,\dots,6$) e a inversa, e cada unha ao revés.
+  \item \emph{Saltos con todos os puntos de partida} (156 lecturas): $k = 1,\dots,12$ desde cada unha das 13 posicións. Como 13 é primo, todo salto percorre os 13 símbolos, e o salto $k$ ao revés é o salto $13-k$ desde outro punto, así que xa está dentro.
+  \item \emph{Anagrama} (calquera orde, $13!/(3!\,2!^3) \approx 1{,}3 \cdot 10^8$ lecturas distintas).
+\end{enumerate}
+
+\textbf{Por que saltos.} O nome «escítala» vén do bastón espartano, pero a xustificación non é esa. A transposición do Z340 era unha lectura en diagonal cun período de 19~\cite{oranchak2024}: posta nunha liña, é case un salto fixo con volta ao principio. O salto $k$ módulo 13 é o análogo máis próximo en 13 símbolos do que o autor fixo de verdade. As columnas encaixan peor, porque 13 é primo e a reixa nunca queda completa.
+
+\section{Resultados: a escítala}\label{sec:escitala}
+
+\begin{table}[h]
+  \centering\small
+  \begin{tabular}{llrrr}
+    \toprule
+    Familia ($m$) & Medida & mellor $E$ & fracción ao chou $\geq$ & $p$ (máximo) \\
+    \midrule
+    Vallas (12) & nome + apelido & 4{,}50 & 0{,}017 & 0{,}18 \\
+     & nome + inicial + apelido & 0{,}91 & 0{,}083 & 0{,}64 \\
+     & nome + apelido, lixeira & 4{,}83 & 0{,}079 & 0{,}62 \\
+    \addlinespace
+    Escítalas clásicas (40) & nome + apelido & 9{,}99 & 0{,}009 & 0{,}31 \\
+     & nome + inicial + apelido & 8{,}17 & 0{,}009 & 0{,}29 \\
+     & nome + apelido, lixeira & 90{,}2 & 0{,}005 & 0{,}20 \\
+    \addlinespace
+    Saltos completos (156) & nome + apelido & 95{,}1 & 0{,}001 & 0{,}07 \\
+     & nome + inicial + apelido & 75{,}9 & 0{,}003 & 0{,}33 \\
+     & nome + apelido, lixeira & 96{,}0 & 0{,}005 & 0{,}57 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Mellor lectura de cada familia. «Fracción ao chou $\geq$»: das 2\,000 reordenacións aleatorias, cantas teñen un $E$ igual ou maior (sen corrixir). «$p$ (máximo)»: probabilidade de que o máximo de $m$ reordenacións ao chou chegue a ese valor (corrixido dentro da familia).}
+  \label{tab:escitala}
+\end{table}
+
+\textbf{Ningunha familia mostra un sinal.} Mirada soa, a mellor lectura de cada familia parece rara (fracción ao chou do 0,1--8\,\%). Pero, cando se ten en conta cantas se probaron, o seu máximo é o esperable por azar: $p$ entre 0,07 e 0,64 (táboa~\ref{tab:escitala}). O valor máis baixo, 0,07, sae de nove comparacións (tres familias por tres medidas), así que tampouco é significativo.
+
+\textbf{De onde saen os candidatos.} As mellores lecturas son interesantes precisamente porque non significan nada:
+\begin{itemize}
+  \item Salto 6 desde o primeiro símbolo (\sym{A0MKA0Nz[N0EM}): $E \approx 10$, case todo \textsc{George} + un apelido do tipo \textsc{Caicedo}. O bloque \sym{A0MKA0} ten o patrón ABCDAB, que é o de \textsc{George}, un dos nomes máis frecuentes da época.
+  \item Salto 6 desde o cuarto símbolo (\sym{z[N0EMA0MKA0N}): $E \approx 95$, case todo \textsc{Charlie Rivera} (94,6 persoas).
+  \item Salto 2 desde o noveno (\sym{0NMEzKM[AAN00}): $E \approx 76$, case todo \textsc{Leroy~X. Russell}.
+  \item Salto 7 ao revés, cunha homofónica lixeira: $E \approx 90$.
+\end{itemize}
+En cada caso, $E$ depende dunha única combinación de nome e apelido frecuentes que cae no sitio xusto. Así nace unha pseudo-solución: con abondas lecturas, algunha acaba poñendo o patrón dun nome común onde fai falta. \textsc{Charlie Rivera} encaixa co Z13 tan ben coma calquera sospeitoso e foi atopado sen buscalo.
+
+\textbf{Sen supoñer independencia.} O modelo supón que nome e apelido son independentes, e iso infla combinacións pouco frecuentes, coma un nome anglosaxón cun apelido hispano. Repetimos o cálculo cun modelo estratificado por orixe: probabilidade de orixe hispana do apelido segundo o censo de 2010 e do nome segundo Tzioumis~\cite{tzioumis}. \textsc{Charlie Rivera} baixa de 95 a 47 persoas (10 no caso extremo de segregación total), \textsc{George}~+~\textsc{Caicedo} de 10 a 4, e \textsc{Leroy Russell}, que non mestura orixes, case non cambia. O $p$ do máximo dos 156 saltos sobe de $0{,}07$ a $0{,}34$: \emph{o único resultado próximo a significativo era un artefacto da hipótese de independencia.} A lectura estándar segue en $E \approx 0$.
+
+\textbf{Outros formatos.} Combinamos as tres familias con formatos que faltaban: \textsc{Mr} ou \textsc{Dr} + nome + apelido, nome + segundo nome + apelido, e apelido + nome. Saen \textsc{Mr/Dr Byron Burton} (unhas 22--24 persoas) ou \textsc{Rivera Charlie} (95), pero ningún formato mellora o $p$ do máximo de antes (o máis baixo, $0{,}08$, é de novo \textsc{Charlie Rivera}).
+
+\textbf{A mira como sinatura.} Se a mira $\oplus$ (posición 4) fose a súa sinatura e non unha letra, o nome estaría nos outros 12 símbolos. 12 non é primo, así que entran en reixas completas ($2\times6$, $3\times4$\ldots), como nunha escítala de verdade. Sen transpoñer, $E = 0{,}006$; coas 9 lecturas por columnas, o máximo é 1,6 ($p = 0{,}45$--$0{,}81$); cos 48 saltos, 4,8 ($p = 0{,}50$--$0{,}96$). Ademais, nos seus cifrados resoltos a mira era unha letra normal (D catro veces no Z408, A nove no Z340). Tampouco sae nada se as letras latinas A, E, N, K e M fosen literais e só o resto estivese cifrado (0 persoas), nin se a mira fose unha M («$\oplus = 13$», e a M é a letra 13).
+
+\textbf{A lectura orixinal non é especial.} O 74\,\% das reordenacións ao chou teñen un $E$ igual ou maior ca a lectura estándar en nome + apelido. A mediana é 0,01, a media 0,56 e o percentil 99, 7,9. A orde que escribiu o Zodíaco está no cuartil baixo, pero dentro do normal para estes 13 símbolos.
+
+\section{O prezo da liberdade}\label{sec:curva}
+
+A figura~\ref{fig:curva} xunta todas as familias. No eixe horizontal está cantas ordes se permiten; no vertical, cantas persoas encaixan con polo menos unha delas (para as familias pequenas, a suma dos $E$, que é unha cota superior; para o anagrama, o reconto directo sobre unha mostra de 300\,000 persoas, con erro dun $\pm 3$\,\% aproximadamente).
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.9\textwidth, height=6.2cm,
+      ybar, bar width=22pt,
+      ymode=log, log origin=infty, ymin=1e-4, ymax=3e6,
+      symbolic x coords={est,val,esc,sal,ana},
+      xtick=data,
+      xticklabels={{estándar\\(1)},{vallas\\(12)},{escítalas\\(40)},{saltos\\(156)},{anagrama\\($1{,}3\cdot10^8$)}},
+      xticklabel style={align=center,font=\small},
+      ylabel={persoas compatibles (nome + apelido)},
+      ylabel style={font=\small},
+      nodes near coords={\pgfmathprintnumber[fixed,precision=4,use comma,1000 sep={\,}]{\pgfplotspointmeta}},
+      nodes near coords style={font=\scriptsize},
+      point meta=rawy,
+      enlarge x limits=0.15,
+      ymajorgrids, grid style={gray!25},
+    ]
+      \addplot[fill=gray!55,draw=black!70] coordinates {(est,0.0003) (val,5.3) (esc,11.4) (sal,259.4) (ana,459000)};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Persoas reais compatibles co Z13 segundo canta liberdade de orde se permite (escala logarítmica). Entre parénteses, o número de lecturas da familia.}
+  \label{fig:curva}
+\end{figure}
+
+A curva sobe sen parar: de $\approx 0$ a centos de miles. Cada grao de liberdade que se lle dá ao cifrado fabrica candidatos. Iso permite auditar propostas alleas:
+\begin{itemize}
+  \item \textsc{George Hodel MD}~\cite{hodel} apóiase en que ten o mesmo perfil de letras ca o Z13 (unha letra tres veces, tres dúas veces e catro unha vez). Iso é a hipótese do anagrama, que comparten unhas 459\,000 persoas só en nome + apelido (\textsc{Aaron Gonzalez}, \textsc{Adam Hernandez}\ldots). O argumento non ten forza.
+  \item Quen propoña un nome «cunha escítala» ten que dicir que familia de transposicións se permitiu e cantas persoas encaixan nela. Cos 156 saltos xa hai un \textsc{Charlie Rivera} con 95 persoas: o listón está alto.
+\end{itemize}
+
+\section{Escítala e clave do Z340}
+
+Varios autores propuxeron aplicar a clave do Z340 ao Z13~\cite{winch}. Aínda que as claves non se reutilizan, combinámola coas 40 escítalas clásicas: dá letra a 6 dos 8 símbolos (\sym{A}$\to$D, \sym{E}$\to$R, \sym{N}$\to$E, \sym{z}$\to$A, \sym{K}$\to$A, \sym{M}$\to$O) e para \sym{0} e \sym{[} probamos as 676 combinacións, 27\,040 textos en total. \textbf{Nomes reais: 0.} Frases que se poden partir en palabras comúns do inglés: só sen sentido (\textsc{dream a mom we do}, \textsc{read a dodge dod}\ldots), dúas delas xa publicadas~\cite{winch}. Cun nulo de 10\,000 claves ao chou, a mellor lectura (13 frases) dá $p = 0{,}010$, que coa corrección de Holm polas 40 lecturas queda en $0{,}41$; o máximo e o total de frases dan $p \approx 0{,}13$. Non hai nada.
+
+\section{Extensión ao Z32}
+
+O Z32 (xuño de 1970, co mapa do monte Diablo) é homofónico: ten 29 símbolos distintos de 32, e non é un nome, así que $E$ non se pode aplicar. Fixemos catro probas, todas co mesmo esquema de familia, nulo e máximo corrixido:
+\begin{itemize}
+  \item \emph{Escítala e claves coñecidas.} As claves do Z408 e do Z340 dan letra a 25 e 27 dos seus símbolos. Para cada transposición (orixinal, reixas completas, xa que $32 = 2^5$, vallas e 480 saltos) puntuamos o parecido ao inglés con trigramas fronte a 10\,000 claves ao chou. Só destaca a valla de 3 raís inversa coa clave do Z408 ($p = 0{,}004$, uns $0{,}03$ corrixindo por 8 probas), pero non resiste cuatrigramas ($p = 0{,}32$) e o texto non se le (\textsc{ewthideaftenagtoladoneisineboxil}).
+  \item \emph{Vocabulario da bomba e da localización} (o do seu diagrama de abril de 1970, o mapa e a pista dos radiáns): nada sobre o azar ($p \geq 0{,}09$).
+  \item \emph{Números escondidos} (pares de radiáns e polgadas, coas letras pasadas a díxitos polo disco do teléfono ou por A = 1\ldots Z = 26), e lecturas binarias con complementos a 1 e a 2: nada. Calquera transformación letra a letra é outra substitución, e no Z13 xa a cobre o patrón.
+  \item \emph{É un texto real?} Simulando o seu sistema (homófonos segundo a frecuencia, alternándoos un 74\,\% das veces, como medimos nas súas claves) sobre inglés, 29 símbolos distintos de 32 ou máis saen nun 25--60\,\% dos casos; con símbolos ao chou, só nun 0,4--3,8\,\%. \textbf{O Z32 é típico dunha mensaxe real}, non dun recheo.
+\end{itemize}
+Tampouco hai sinal de que o Z13 e o Z32 compartan clave (comparten a mira, o $\perp$ curvado, A, E e M): $p = 0{,}08$ corrixido no mellor caso, cunha potencia moi baixa.
+
+\section{Que luz achega}
+
+\begin{enumerate}
+  \item \textbf{A conclusión clásica é condicional.} «Coa lectura estándar ningún nome real encaixa» é certo, pero depende enteira de supoñer que non hai transposición. Cun salto modular, coma o que o autor usou no Z340, encaixan decenas de persoas reais.
+  \item \textbf{O Z13 non mostra sinal de levar unha transposición sinxela.} Se a levase e debaixo houbese un nome común, esperariamos que algunha lectura destacase sobre o azar. Non pasa en ningunha familia. Isto non descarta a escítala: o texto case non distingue entre «con transposición» e «sen transposición» (factor de Bayes $\approx 1$), así que o que se crea depende do que se crese antes.
+  \item \textbf{A liberdade ten un prezo medible.} Pasar de 1 a 156 lecturas multiplica por máis de $10^5$ as persoas compatibles. Calquera solución debe declarar ese prezo.
+  \item \textbf{O que decide non é o cálculo.} Ningunha transposición pesa tanto coma saber se os tres círculos son o mesmo símbolo. Unha foto do orixinal (699 píxeles de ancho) móstraos coa mesma forma, o que apoia a lectura estándar; un escaneo de arquivo deciría a cuestión.
+  \item \textbf{O Z13 parece debuxado.} As letras latinas van nos extremos e os símbolos raros no centro, en espello (6 de 6 pares). Fronte a reordenacións dos mesmos símbolos, $p \approx 0{,}01$, pero a medida escollémola despois de ver o Z13 e, con cinco medidas, queda en $\approx 0{,}06$. Apunta, sen probalo, a un deseño visual: unha burla a Marsh máis ca un nome.
+\end{enumerate}
+
+\section{Que é novo}
+
+O traballo publicado máis completo é \texttt{winchxyz/zodiac-z13-z32}~\cite{winch} (outubro de 2026). As fases da sección~\ref{sec:antecedentes} xa estaban alí ou noutros autores, incluída a lista de nomes que encaixan (co mesmo primeiro nome ca nós, \textsc{Eddie Resendes}). O que non atopamos publicado é: a medida $E$ aplicada a familias de transposicións, o nulo de reordenacións ao chou co máximo corrixido, os saltos con todos os puntos de partida, as vallas, a curva da figura~\ref{fig:curva} o reconto do anagrama sobre a poboación, a corrección pola orixe de nome e apelido e as probas equivalentes no Z32. «Novo» quere dicir «non atopado no que puidemos ler». Non revisamos foros (zodiackillersite), Reddit nin YouTube.
+
+\section{Limitacións}
+
+\begin{itemize}
+  \item Os apelidos son de 2010, non de 1969, e o modelo principal supón que nome e apelido son independentes (corriximos isto só por orixe hispana ou non hispana). Só usamos homes nados en EE.~UU. entre 1920 e 1950.
+  \item Probamos seis formatos de nome. Faltan os alcumes e os nomes estranxeiros.
+  \item Non probamos columnas con orde dada por unha clave, rutas en espiral nin diagonais sobre reixas pequenas.
+  \item $E$ depende moito dunha soa combinación frecuente (\textsc{Charlie Rivera}). É unha media, non unha predición con intervalo.
+  \item O nulo usa 2\,000 permutacións (1\,000 nos formatos novos): chega para os valores $p$ da táboa~\ref{tab:escitala}, pero non para valores moi pequenos.
+  \item A hipótese homofónica lixeira non modela como alternaba os homófonos, e a imaxe do Z13 é redebuxada e de só $645\times75$ píxeles.
+\end{itemize}
+
+\section{Conclusións}
+
+Non temos ningún nome, e non era o obxectivo. O que achegamos é unha forma de medir as hipóteses do Z13, aplicada por primeira vez ás transposicións. Mostra que a ausencia de nomes compatibles coa lectura estándar é unha consecuencia de supoñer que non hai transposición. Mostra tamén que as transposicións máis verosímiles para este autor non dan ningún sinal sobre o azar, e que cada liberdade extra fabrica candidatos a un ritmo medible: de ningún a \textsc{Charlie Rivera} e a medio millón de persoas. A partir de aquí, unha proposta de nome para o Z13 só é avaliable se declara canta liberdade se tomou.
+
+\appendix
+\section{O reto do \emph{Examiner}}
+
+O 22 de outubro de 1969 o \emph{San Francisco Examiner} publicou «Cipher Expert Dares Zodiac To `Tell' Name». D.~C.~B.~Marsh, presidente da American Cryptogram Association, invitábao a mandar «a cipher code -- however complicated -- which will truly and honestly include his name»~\cite{grinell}. Non pon ningunha condición técnica (nin tipo de cifrado, nin lonxitude, nin clave), así que non restrinxe a busca. Só achega o motivo: o Z13 chegou seis meses despois e encaixa coma resposta, ou coma burla. Lemos o recorte completo (Will Stevens, páx.~9): Marsh pide un cifrado que \emph{inclúa} o nome, non que sexa só o nome, «for study by myself and my colleagues in the association», e cita a Poe: «any cipher devised by man can be solved by man».
+
+\section*{Reproducibilidade}
+
+Todo o código está en Python 3 sen dependencias (só \texttt{pyreadr} para preparar os nomes). Desde \texttt{z13/src}:
+\begin{verbatim}
+python3 fase1_sistema.py              # antecedentes
+python3 fase2_patron.py
+python3 fase2b_sensibilidad.py
+python3 fase3_escitala.py             # 40 escítalas clásicas
+python3 fase3b_nulo_escitala.py 2000  # nulo de reordenacións
+python3 fase3c_familia_completa.py 2000  # saltos, vallas e p(máximo)
+python3 fase4_escitala_clave340.py
+python3 fase5_cruz_alias.py           # a mira como sinatura
+python3 fase6_z32_escitala.py 10000   # Z32 (e fase6b, 6c, 6d, 7)
+python3 fase9_z32_realidad.py         # é o Z32 un texto real?
+python3 fase10_clave_compartida.py
+python3 fase11_letras_literales.py    # e fase12, fase13
+python3 fase14_formatos_escitala.py   # formatos con escítala
+python3 fase15_nulo_fase4.py
+python3 fase16_independencia.py       # orixe de nome e apelido
+\end{verbatim}
+Cada script regenera o seu ficheiro en \texttt{z13/resultados/}. As fontes de cada dato están en \texttt{z13/data/FUENTES.md}.
+
+\begin{thebibliography}{10}
+\bibitem{oranchak2024} D.~Oranchak, S.~Blake e J.~Van Eycke, «The Solution of the Zodiac Killer's 340-Character Cipher», \emph{Cryptologia}, 2024. arXiv:2403.17350.
+\bibitem{azdecrypt} D.~Oranchak, \emph{AZdecrypt} (transcricións dos cifrados do Zodíaco). \url{https://github.com/doranchak/azdecrypt}
+\bibitem{kopal} N.~Kopal, \emph{Zodiac-340-Transposition-Reverser}. \url{https://github.com/n1k0m0/Zodiac-340-Transposition-Reverser}
+\bibitem{babynames} H.~Wickham, \emph{babynames}: nomes da Seguridade Social de EE.~UU. \url{https://github.com/hadley/babynames}
+\bibitem{censo} U.S. Census Bureau, \emph{Frequently Occurring Surnames from the 2010 Census}.
+\bibitem{winch} winchxyz, \emph{Zodiac Z13 and Z32: an exhaustive, reproducible attempt}, 2026. \url{https://github.com/winchxyz/zodiac-z13-z32}
+\bibitem{grinell} R.~Grinell, «Cipher Expert Dares Zodiac», \emph{Zodiac Ciphers}, 2018. \url{https://www.zodiacciphers.com/zodiac-news/cipher-expert-dares-zodiac}
+\bibitem{hodel} S.~Hodel, «Zodiac's Z13 Cipher -- The GEORGEHODELMD Anagram», 2026. \url{https://stevehodel.com}
+\bibitem{tzioumis} K.~Tzioumis, «Demographic aspects of first names», \emph{Scientific Data} 5, 180025, 2018.
+\end{thebibliography}
+
+\end{document}

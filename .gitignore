@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+# datos en bruto del censo (20 MB): se descargan, ver z13/data/FUENTES.md
+z13/data/censo2010_etnia/
+# versiones antiguas del paper
+z13/paper/ataque_z13_v1.*
+z13/paper/ataque_z13_v2.*
+# restos de LaTeX
+*.aux
+*.log
+*.out
+*.toc
